@@ -1,0 +1,21 @@
+<div class="card">
+  <h2>Use Cases: combineLatest + switchMap + shareReplay</h2>
+  <div>
+    <label>Category:</label>
+    <button class="btn" (click)="filter('')">All</button>
+    <button class="btn" (click)="filter('book')">Books</button>
+    <button class="btn" (click)="filter('movie')">Movies</button>
+    <button class="btn" (click)="filter('game')">Games</button>
+  </div>
+  <div style="margin-top:.5rem;">
+    <label>Max Price: {{ maxPrice }}</label>
+    <input type="range" min="10" max="100" [value]="maxPrice" (input)="setPrice($event)" />
+  </div>
+  <app-spinner [show]="loading"></app-spinner>
+  <button class="btn" (click)="load()">Load Items</button>
+  <div *ngIf="items$ | async as items">
+    <ul>
+      <li *ngFor="let i of items">{{ i.title }} — {{ i.category }} — ${{ i.price }}</li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="card">
+  <h2>Async Validation</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()" class="grid">
+    <div>
+      <label>Name</label>
+      <input class="input" formControlName="name" />
+      <div *ngIf="form.controls.name.touched && form.controls.name.invalid">
+        <small *ngIf="form.controls.name.errors?.['required']">Name is required.</small>
+        <small *ngIf="form.controls.name.errors?.['minlength']">Min 2 chars.</small>
+      </div>
+    </div>
+
+    <div>
+      <label>Email</label>
+      <input class="input" formControlName="email" />
+      <div *ngIf="form.controls.email.pending">Checking…</div>
+      <div *ngIf="form.controls.email.touched && form.controls.email.invalid">
+        <small *ngIf="form.controls.email.errors?.['required']">Email required.</small>
+        <small *ngIf="form.controls.email.errors?.['email']">Invalid email.</small>
+        <small *ngIf="form.controls.email.errors?.['emailTaken']">Email already taken.</small>
+      </div>
+    </div>
+
+    <div>
+      <button class="btn" type="submit" [disabled]="form.pending || form.invalid">Submit</button>
+    </div>
+  </form>
+  <pre>{{ form.value | json }}</pre>
+</div>

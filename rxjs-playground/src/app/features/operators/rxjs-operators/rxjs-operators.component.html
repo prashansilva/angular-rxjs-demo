@@ -1,0 +1,18 @@
+<div class="card">
+  <h2>Operators</h2>
+  <button class="btn" (click)="runBasic()">Run Basics</button>
+  <div class="grid" style="margin-top: .5rem;">
+    <div>
+      <label>Debounce Input</label>
+      <input class="input" #search (focus)="runDebounce(search)" placeholder="Type slowly..." />
+    </div>
+    <div>
+      <label>Combine Latest</label>
+      <div>
+        <input class="input" #a value="A" (focus)="runCombineLatest(a,b)" />
+        <input class="input" #b value="1" />
+      </div>
+    </div>
+  </div>
+  <pre>{{ log.join('\n') }}</pre>
+</div>

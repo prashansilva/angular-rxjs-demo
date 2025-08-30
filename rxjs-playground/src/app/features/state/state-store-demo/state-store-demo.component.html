@@ -1,0 +1,13 @@
+<div class="card">
+  <h2>State Store (BehaviorSubject + shareReplay)</h2>
+  <div *ngIf="users$ | async as users">
+    <ul>
+      <li *ngFor="let u of users">
+        <label>
+          <input type="checkbox" [checked]="u.active" (change)="toggle(u.id)" />
+          {{ u.name }} — <small>{{ u.email }}</small> — <strong>{{ u.active ? 'active' : 'inactive' }}</strong>
+        </label>
+      </li>
+    </ul>
+  </div>
+</div>
