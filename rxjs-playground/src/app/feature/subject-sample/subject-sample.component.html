@@ -1,0 +1,18 @@
+
+<input type="text" [(ngModel)]="message">
+<button (click)="onSentMessage()">Send</button>
+<div style="margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr);">
+  <div>
+    <p>Sample Component 1</p>
+    <app-sample-1></app-sample-1>
+  </div>
+  <div>
+    <p>Sample Component 2</p>
+    <app-sample-2 *ngIf="value > 5"></app-sample-2>
+  </div>
+  <div>
+    <p>Sample Component 3</p>
+    <app-sample-3 *ngIf="value > 15"></app-sample-3>
+  </div>
+</div>
+

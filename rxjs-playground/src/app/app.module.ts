@@ -19,6 +19,10 @@ import { AsyncFormDemoComponent } from './features/forms/async-form-demo/async-f
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {HTTP_INTERCEPTORS} from "@angular/common/http";
 import {HttpErrorInterceptor} from "./shared/http-error-interceptor.service";
+import { SubjectSampleComponent } from './feature/subject-sample/subject-sample.component';
+import { Sample1Component } from './feature/sample-1/sample-1.component';
+import { Sample2Component } from './feature/sample-2/sample-2.component';
+import { Sample3Component } from './feature/sample-3/sample-3.component';
 import {ChatDemoComponent} from "./features/chat-demo/chat-demo.component";
 import {ChatUserComponent} from "./features/chat-demo/chat-user/chat-user.component";
 
@@ -37,6 +41,11 @@ import {ChatUserComponent} from "./features/chat-demo/chat-user/chat-user.compon
     GuardDemoComponent,
     WebsocketDemoComponent,
     StateStoreDemoComponent,
+    AsyncFormDemoComponent,
+    SubjectSampleComponent,
+    Sample1Component,
+    Sample2Component,
+    Sample3Component,
     AsyncFormDemoComponent,
     ChatDemoComponent,
     ChatUserComponent
