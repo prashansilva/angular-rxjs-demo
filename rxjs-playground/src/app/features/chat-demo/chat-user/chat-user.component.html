@@ -1,0 +1,29 @@
+<div class="user-chat-window">
+  <div class="user-details">
+    <div class="user-name">{{ user }}</div>
+    <button class="close-btn" (click)="onRemove()" title="Remove user">✖</button>
+  </div>
+
+  <div #userMessagesContainer class="user-chat-messages">
+    <div *ngFor="let m of messages; trackBy: trackById" class="msg" [ngClass]="{'own': m.from === user}">
+      <div class="msg-meta">
+        <span class="from">{{ m.from }}</span>
+        <span class="time">{{ m.time | date:'shortTime' }}</span>
+      </div>
+      <div class="msg-text">{{ m.text }}</div>
+    </div>
+  </div>
+
+  <div class="chat-composer">
+    <form (ngSubmit)="sendAsUser()" class="composer-form" novalidate>
+      <input
+        name="msg"
+        [(ngModel)]="messageText"
+        (keydown.enter)="sendAsUser(); $event.preventDefault()"
+        placeholder="Message as {{ user }}"
+        autocomplete="off"
+      />
+      <button type="submit" [disabled]="!messageText || !messageText.trim()">Send</button>
+    </form>
+  </div>
+</div>

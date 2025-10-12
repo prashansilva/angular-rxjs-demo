@@ -14,6 +14,7 @@ import {AuthGuard} from "./features/routing/auth.guard";
 import {WebsocketDemoComponent} from "./features/websocket/websocket-demo/websocket-demo.component";
 import {StateStoreDemoComponent} from "./features/state/state-store-demo/state-store-demo.component";
 import {AsyncFormDemoComponent} from "./features/forms/async-form-demo/async-form-demo.component";
+import {ChatDemoComponent} from "./features/chat-demo/chat-demo.component";
 
 const routes: Routes = [
   { path: 'intro', component: RxjsIntroComponent },
@@ -28,6 +29,7 @@ const routes: Routes = [
   { path: 'websocket', component: WebsocketDemoComponent },
   { path: 'state', component: StateStoreDemoComponent },
   { path: 'async-form', component: AsyncFormDemoComponent },
+  { path: 'chat-demo', component: ChatDemoComponent },
   { path: '', redirectTo: 'intro', pathMatch: 'full' },
   { path: '**', redirectTo: 'intro' }
 ];

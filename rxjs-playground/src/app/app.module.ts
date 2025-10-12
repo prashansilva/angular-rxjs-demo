@@ -16,9 +16,11 @@ import { GuardDemoComponent } from './features/routing/guard-demo/guard-demo.com
 import { WebsocketDemoComponent } from './features/websocket/websocket-demo/websocket-demo.component';
 import { StateStoreDemoComponent } from './features/state/state-store-demo/state-store-demo.component';
 import { AsyncFormDemoComponent } from './features/forms/async-form-demo/async-form-demo.component';
-import {ReactiveFormsModule} from "@angular/forms";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {HTTP_INTERCEPTORS} from "@angular/common/http";
 import {HttpErrorInterceptor} from "./shared/http-error-interceptor.service";
+import {ChatDemoComponent} from "./features/chat-demo/chat-demo.component";
+import {ChatUserComponent} from "./features/chat-demo/chat-user/chat-user.component";
 
 @NgModule({
   declarations: [
@@ -35,12 +37,15 @@ import {HttpErrorInterceptor} from "./shared/http-error-interceptor.service";
     GuardDemoComponent,
     WebsocketDemoComponent,
     StateStoreDemoComponent,
-    AsyncFormDemoComponent
+    AsyncFormDemoComponent,
+    ChatDemoComponent,
+    ChatUserComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    FormsModule
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: HttpErrorInterceptor, multi: true },

@@ -1,0 +1,206 @@
+.chat-demo {
+  display: flex;
+  height: 100vh; /* Full viewport height */
+  background-color: #f7f8fa;
+  gap: 1rem;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* ===== Main Chat (Left 1/3) ===== */
+.main-chat {
+  flex: 1; /* 1/3 of total width when next to user section (flex: 2) */
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+/* Messages fill all space above composer */
+.chat-messages {
+  flex: 1;                /* fills available height above composer */
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column; /* older at top, newer appended at bottom */
+  gap: 8px;
+}
+
+.message {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 8px 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+.message-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+  color: #666;
+}
+
+.message-from {
+  font-weight: 600;
+  color: #222;
+}
+
+.message-time {
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+.message-text {
+  font-size: 0.95rem;
+  color: #111;
+  white-space: pre-wrap; /* preserve line breaks */
+}
+
+/* Composer fixed height */
+.chat-composer {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid #ddd;
+  background: #f9fafb;
+  padding: 0 1rem;
+}
+
+.chat-form {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chat-form input {
+  flex: 1;
+  height: 40px;
+  padding: 0 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+}
+
+.chat-form button {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  height: 40px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.chat-form button:hover {
+  background: #0069d9;
+}
+
+.chat-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ===== Right Section (2/3) ===== */
+.user-chats-sections {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+/* Add User bar */
+.new-user-add {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  background: #fafafa;
+}
+
+.add-user-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.add-user-form input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  height: 40px;
+  outline: none;
+}
+
+.add-user-form input:focus {
+  border-color: #007bff;
+}
+
+.add-user-form button {
+  background: #007bff;
+  border: none;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  height: 40px;
+}
+
+.add-user-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* User grid fills rest of section */
+.user-chats-grid {
+  display: flex;                /* horizontal layout */
+  flex-direction: row;
+  overflow-x: auto;             /* horizontal scroll */
+  gap: 1rem;
+  padding: 1rem;
+  height: 100%;                 /* take full parent height */
+  box-sizing: border-box;
+  align-items: flex-start;      /* top align cards */
+  scroll-behavior: smooth;      /* smooth scroll on scrollTo */
+}
+
+/* optional: hide scroll bar visually but allow scroll */
+.user-chats-grid::-webkit-scrollbar {
+  height: 8px;
+}
+.user-chats-grid::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+.user-chats-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+app-chat-user {
+  flex: 0 0 300px;              /* fixed width */
+  max-height: 100%;             /* limited to parent height */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Inside app-chat-user, make messages scrollable */
+.user-chat-messages {
+  flex: 1 1 auto;               /* fill available height */
+  overflow-y: auto;             /* vertical scroll */
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fff;
+}

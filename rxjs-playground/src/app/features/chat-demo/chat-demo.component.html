@@ -1,0 +1,46 @@
+<div class="chat-demo">
+  <div class="main-chat">
+    <div #messagesContainer class="chat-messages">
+      <div *ngFor="let m of messages; trackBy: trackById" class="message">
+        <div class="message-meta">
+          <span class="message-from">{{ m.from }}</span>
+          <span class="message-time">{{ m.time | date:'short' }}</span>
+        </div>
+        <div class="message-text">{{ m.text }}</div>
+      </div>
+    </div>
+    <div class="chat-composer">
+      <form (ngSubmit)="sendMessage()" #chatForm="ngForm" class="chat-form">
+        <input
+          type="text"
+          name="message"
+          [(ngModel)]="messageText"
+          placeholder="Enter Message"
+          required
+          (keydown.enter)="sendMessage(); $event.preventDefault()"
+        />
+        <button type="submit" [disabled]="!messageText">Send</button>
+      </form>
+    </div>
+  </div>
+  <div class="user-chats-sections">
+    <div class="new-user-add">
+      <form class="add-user-form" (ngSubmit)="addUser()" #userForm="ngForm" novalidate>
+        <input
+          name="username"
+          [(ngModel)]="newUserName"
+          required
+          minlength="1"
+          placeholder="Enter username and press Enter"
+          autofocus
+        />
+        <button type="submit" [disabled]="!newUserName || !newUserName.trim()">Add</button>
+      </form>
+    </div>
+    <div class="user-chats-grid">
+      <ng-container *ngFor="let username of users; trackBy: trackByName">
+        <app-chat-user [user]="username"></app-chat-user>
+      </ng-container>
+    </div>
+  </div>
+</div>
