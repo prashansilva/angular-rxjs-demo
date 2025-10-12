@@ -16,9 +16,13 @@ import { GuardDemoComponent } from './features/routing/guard-demo/guard-demo.com
 import { WebsocketDemoComponent } from './features/websocket/websocket-demo/websocket-demo.component';
 import { StateStoreDemoComponent } from './features/state/state-store-demo/state-store-demo.component';
 import { AsyncFormDemoComponent } from './features/forms/async-form-demo/async-form-demo.component';
-import {ReactiveFormsModule} from "@angular/forms";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {HTTP_INTERCEPTORS} from "@angular/common/http";
 import {HttpErrorInterceptor} from "./shared/http-error-interceptor.service";
+import { SubjectSampleComponent } from './feature/subject-sample/subject-sample.component';
+import { Sample1Component } from './feature/sample-1/sample-1.component';
+import { Sample2Component } from './feature/sample-2/sample-2.component';
+import { Sample3Component } from './feature/sample-3/sample-3.component';
 
 @NgModule({
   declarations: [
@@ -35,12 +39,17 @@ import {HttpErrorInterceptor} from "./shared/http-error-interceptor.service";
     GuardDemoComponent,
     WebsocketDemoComponent,
     StateStoreDemoComponent,
-    AsyncFormDemoComponent
+    AsyncFormDemoComponent,
+    SubjectSampleComponent,
+    Sample1Component,
+    Sample2Component,
+    Sample3Component
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    FormsModule
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: HttpErrorInterceptor, multi: true },
